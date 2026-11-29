@@ -1,18 +1,18 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0F2D61">
-<title>Inscription par QR code â€” DCIP e-jÃ ng</title>
-<meta name="description" content="Inscrire une salle entiÃ¨re sur e-jÃ ng en un scan, sans adresse Ã©lectronique. Innovation de la Direction des Curricula et des Innovations PÃ©dagogiques.">
+<title>Inscription par QR code — DCIP e-jàng</title>
+<meta name="description" content="Inscrire une salle entière sur e-jàng en un scan, sans adresse électronique. Innovation de la Direction des Curricula et des Innovations Pédagogiques.">
 <style>
 /* Charte front-end de la DCIP, socle commun v1.0 (27 octobre 2026).
-   Jetons Ã©chantillonnÃ©s sur le logo de la Direction des Curricula et des Innovations PÃ©dagogiques,
-   alignÃ©s sur le socle des plugins e-jÃ ng et sur les outils locaux de la DCIP.
+   Jetons échantillonnés sur le logo de la Direction des Curricula et des Innovations Pédagogiques,
+   alignés sur le socle des plugins e-jàng et sur les outils locaux de la DCIP.
    Usage : copier ce fichier, le lier avant toute feuille propre au projet, composer avec les classes ci-dessous.
-   Sans dÃ©pendance, sans police externe, lisible hors connexion. */
+   Sans dépendance, sans police externe, lisible hors connexion. */
 
 /* ------------------------------------------------------------------ 1. Jetons */
 :root {
@@ -134,7 +134,7 @@ main { display: block; padding: var(--e-4) 0 var(--e-8); outline: none; }
 .rangee .espace { flex: 1; }
 .droite { text-align: right; } .centre { text-align: center; }
 
-/* ------------------------------------------------------------------ 4. En-tÃªte, banniÃ¨re, navigation */
+/* ------------------------------------------------------------------ 4. En-tête, bannière, navigation */
 .entete {
   position: sticky; top: 0; z-index: 30;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-4);
@@ -241,7 +241,7 @@ a.tuile:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(18, 54,
 .actions { display: flex; flex-wrap: wrap; gap: var(--e-2); justify-content: flex-end; }
 .actions.gauche { justify-content: flex-start; }
 
-/* ------------------------------------------------------------------ 7. Pastilles, encadrÃ©s, messages */
+/* ------------------------------------------------------------------ 7. Pastilles, encadrés, messages */
 .pastille { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: var(--dcip-rayon-pastille); font-size: .8rem; font-weight: 600; background: var(--dcip-fond-doux); color: var(--dcip-texte); white-space: nowrap; }
 .pastille::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dcip-doux); }
 .pastille.info { background: var(--dcip-bleu-voile); color: var(--dcip-marine); } .pastille.info::before { background: var(--dcip-bleu); }
@@ -299,7 +299,7 @@ body.avec-nav-basse .message { bottom: calc(var(--nav-basse-h) + var(--e-3) + en
 .choix { display: flex; align-items: center; gap: var(--e-2); font-weight: 500; min-height: var(--hauteur-touche); }
 fieldset { border: 1px solid var(--dcip-bord); border-radius: var(--dcip-rayon-petit); padding: var(--e-3) var(--e-4); margin: 0; }
 
-/* ------------------------------------------------------------------ 10. Segments, modale, Ã©tats */
+/* ------------------------------------------------------------------ 10. Segments, modale, états */
 .segments { display: inline-flex; background: var(--dcip-fond-doux); border-radius: var(--dcip-rayon-pastille); padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
 .segments button { font: inherit; font-weight: 600; font-size: .9rem; border: 0; background: transparent; color: var(--dcip-doux); padding: .45rem .9rem; border-radius: var(--dcip-rayon-pastille); cursor: pointer; min-height: 38px; white-space: nowrap; }
 .segments button[aria-selected="true"], .segments button.actif { background: var(--dcip-fond); color: var(--dcip-marine); box-shadow: var(--dcip-ombre); }
@@ -362,28 +362,28 @@ fieldset { border: 1px solid var(--dcip-bord); border-radius: var(--dcip-rayon-p
 <header class="entete">
   <a class="marque" href="#">
     <span class="sigle">DCIP</span>
-    <span><strong>e-jÃ ng</strong><small>Direction des Curricula et des Innovations PÃ©dagogiques</small></span>
+    <span><strong>e-jàng</strong><small>Direction des Curricula et des Innovations Pédagogiques</small></span>
   </a>
 </header>
 
 <main id="contenu" class="conteneur" tabindex="-1">
 
   <section class="heros">
-    <span class="surtitre">Innovation pÃ©dagogique numÃ©rique</span>
+    <span class="surtitre">Innovation pédagogique numérique</span>
     <h1>Inscription par QR code</h1>
-    <p>Inscrire une salle entiÃ¨re sur la plateforme nationale de formation en un seul scan, sans adresse Ã©lectronique et sans saisie manuelle. Chaque participant repart avec son compte et ses cours ouverts.</p>
+    <p>Inscrire une salle entière sur la plateforme nationale de formation en un seul scan, sans adresse électronique et sans saisie manuelle. Chaque participant repart avec son compte et ses cours ouverts.</p>
   </section>
 
   <div class="section-titre"><span class="badge">1</span><h2>Le besoin</h2></div>
   <div class="carte">
-    <p>Le principal frein Ã  l'usage d'une plateforme de formation n'est pas la compÃ©tence&nbsp;: c'est l'inscription. Beaucoup d'acteurs n'ont pas encore de compte, et les parcours d'inscription classiques supposent une messagerie Ã©lectronique qui n'est pas toujours disponible. En atelier, le temps passÃ© Ã  crÃ©er les comptes et Ã  inscrire chacun aux bons cours grignote la formation elle-mÃªme.</p>
+    <p>Le principal frein à l'usage d'une plateforme de formation n'est pas la compétence&nbsp;: c'est l'inscription. Beaucoup d'acteurs n'ont pas encore de compte, et les parcours d'inscription classiques supposent une messagerie électronique qui n'est pas toujours disponible. En atelier, le temps passé à créer les comptes et à inscrire chacun aux bons cours grignote la formation elle-même.</p>
   </div>
 
-  <div class="section-titre"><span class="badge">2</span><h2>La rÃ©ponse, en trois gestes</h2></div>
-  <div class="grille etapes" aria-label="DÃ©roulÃ©">
-    <div class="carte"><span class="num">1</span><h3>Projeter</h3><p>Le facilitateur affiche Ã  l'Ã©cran le QR code de la session. Rien Ã  distribuer.</p></div>
-    <div class="carte"><span class="num">2</span><h3>Scanner et renseigner</h3><p>Chacun scanne avec son tÃ©lÃ©phone, remplit un court formulaire et note son mot de passe provisoire affichÃ©.</p></div>
-    <div class="carte"><span class="num">3</span><h3>Entrer dans ses cours</h3><p>Le compte est crÃ©Ã© et inscrit aussitÃ´t aux cours de la session. La formation peut commencer.</p></div>
+  <div class="section-titre"><span class="badge">2</span><h2>La réponse, en trois gestes</h2></div>
+  <div class="grille etapes" aria-label="Déroulé">
+    <div class="carte"><span class="num">1</span><h3>Projeter</h3><p>Le facilitateur affiche à l'écran le QR code de la session. Rien à distribuer.</p></div>
+    <div class="carte"><span class="num">2</span><h3>Scanner et renseigner</h3><p>Chacun scanne avec son téléphone, remplit un court formulaire et note son mot de passe provisoire affiché.</p></div>
+    <div class="carte"><span class="num">3</span><h3>Entrer dans ses cours</h3><p>Le compte est créé et inscrit aussitôt aux cours de la session. La formation peut commencer.</p></div>
   </div>
 
   <div class="section-titre"><span class="badge">3</span><h2>Ce que voit le participant</h2></div>
@@ -391,19 +391,19 @@ fieldset { border: 1px solid var(--dcip-bord); border-radius: var(--dcip-rayon-p
     <div class="demo">
       <div class="tel" aria-hidden="true">
         <div class="ecran">
-          <div class="bandeau"><b>Inscription Ã  l'atelier</b><span>Votre compte sera crÃ©Ã© immÃ©diatement.</span></div>
-          <div class="mdp"><small>Votre mot de passe provisoire</small><div class="cle">Xk7#md2p</div><small>Ã€ noter&nbsp;: il vous connectera.</small></div>
+          <div class="bandeau"><b>Inscription à l'atelier</b><span>Votre compte sera créé immédiatement.</span></div>
+          <div class="mdp"><small>Votre mot de passe provisoire</small><div class="cle">Xk7#md2p</div><small>À noter&nbsp;: il vous connectera.</small></div>
           <div class="selfie" title="Photo"></div>
           <p style="text-align:center;color:var(--dcip-doux);font-size:.85rem;margin:.2em 0 .6em">Photo en selfie ou fichier</p>
-          <div class="faux-champ plein">PrÃ©nom et nom</div>
+          <div class="faux-champ plein">Prénom et nom</div>
           <div class="faux-champ plein">CFP des Baobabs</div>
-          <div class="faux-champ">TÃ©lÃ©phone</div>
+          <div class="faux-champ">Téléphone</div>
           <div class="faux-bouton">Je m'inscris</div>
         </div>
       </div>
       <div>
-        <h3>Un formulaire sobre, pensÃ© pour le tÃ©lÃ©phone</h3>
-        <p>Pas de mot de passe Ã  inventer ni d'adresse Ã  fournir : le mot de passe provisoire est gÃ©nÃ©rÃ© et affichÃ©, le participant le note, et il le changera Ã  sa premiÃ¨re connexion. Une photo, prise en selfie ou choisie, devient son avatar.</p>
+        <h3>Un formulaire sobre, pensé pour le téléphone</h3>
+        <p>Pas de mot de passe à inventer ni d'adresse à fournir : le mot de passe provisoire est généré et affiché, le participant le note, et il le changera à sa première connexion. Une photo, prise en selfie ou choisie, devient son avatar.</p>
         <svg class="qr" viewBox="0 0 29 29" role="img" aria-label="Illustration de QR code">
           <rect width="29" height="29" fill="#fff"/>
           <g fill="#123674">
@@ -420,26 +420,25 @@ fieldset { border: 1px solid var(--dcip-bord); border-radius: var(--dcip-rayon-p
 
   <div class="section-titre"><span class="badge">4</span><h2>Ce que l'outil fait tout seul</h2></div>
   <div class="grille serree">
-    <div class="carte"><h3>Mot de passe provisoire</h3><p>GÃ©nÃ©rÃ© et affichÃ© au participant, changÃ© Ã  la premiÃ¨re connexion.</p></div>
-    <div class="carte"><h3>Sans adresse Ã©lectronique</h3><p>Aucun courriel requis, aucun envoi attendu pour ouvrir le compte.</p></div>
+    <div class="carte"><h3>Mot de passe provisoire</h3><p>Généré et affiché au participant, changé à la première connexion.</p></div>
+    <div class="carte"><h3>Sans adresse électronique</h3><p>Aucun courriel requis, aucun envoi attendu pour ouvrir le compte.</p></div>
     <div class="carte"><h3>Inscription aux cours</h3><p>Le compte entre directement dans les cours de la session.</p></div>
-    <div class="carte"><h3>Rattachement aux groupes</h3><p>Le participant rejoint le groupe de sa structure, crÃ©Ã© au besoin.</p></div>
-    <div class="carte"><h3>Photo d'avatar</h3><p>Un selfie ou un fichier, pour reconnaÃ®tre chacun en salle.</p></div>
-    <div class="carte"><h3>Liste de connexion</h3><p>Le facilitateur dispose d'une liste prÃªte Ã  imprimer et Ã  exporter.</p></div>
+    <div class="carte"><h3>Rattachement aux groupes</h3><p>Le participant rejoint le groupe de sa structure, créé au besoin.</p></div>
+    <div class="carte"><h3>Photo d'avatar</h3><p>Un selfie ou un fichier, pour reconnaître chacun en salle.</p></div>
+    <div class="carte"><h3>Liste de connexion</h3><p>Le facilitateur dispose d'une liste prête à imprimer et à exporter.</p></div>
   </div>
 
-  <div class="section-titre"><span class="badge">5</span><h2>SÃ©curitÃ© et confidentialitÃ©</h2></div>
+  <div class="section-titre"><span class="badge">5</span><h2>Sécurité et confidentialité</h2></div>
   <div class="carte">
-    <div class="encadre"><strong>AccÃ¨s contrÃ´lÃ©.</strong> Le formulaire n'est ouvert que par le code de la session, pendant une fenÃªtre horaire choisie, avec un code de salle et une protection contre les inscriptions automatiques.</div>
-    <div class="encadre attention"><strong>DonnÃ©es protÃ©gÃ©es.</strong> La liste des mots de passe provisoires reste rÃ©servÃ©e au facilitateur et s'efface aprÃ¨s l'atelier. Les photos envoyÃ©es sont rÃ©-encodÃ©es avant d'Ãªtre conservÃ©es.</div>
-    <div class="encadre retenir"><strong>Ã€ retenir.</strong> Un geste pour le participant, zÃ©ro saisie pour l'organisateur, et des garde-fous Ã  chaque Ã©tape.</div>
+    <div class="encadre"><strong>Accès contrôlé.</strong> Le formulaire n'est ouvert que par le code de la session, pendant une fenêtre horaire choisie, avec un code de salle et une protection contre les inscriptions automatiques.</div>
+    <div class="encadre attention"><strong>Données protégées.</strong> La liste des mots de passe provisoires reste réservée au facilitateur et s'efface après l'atelier. Les photos envoyées sont ré-encodées avant d'être conservées.</div>
+    <div class="encadre retenir"><strong>À retenir.</strong> Un geste pour le participant, zéro saisie pour l'organisateur, et des garde-fous à chaque étape.</div>
   </div>
 
   <footer class="pied">
-    Direction des Curricula et des Innovations PÃ©dagogiques. Outil interne de la plateforme e-jÃ ng.
-    Le code source n'est pas publiÃ©. Illustrations et Ã©tablissements de dÃ©monstration, fictifs.
+    Direction des Curricula et des Innovations Pédagogiques. Outil interne de la plateforme e-jàng.
+    Le code source n'est pas publié. Illustrations et établissements de démonstration, fictifs.
   </footer>
 </main>
 </body>
 </html>
-
