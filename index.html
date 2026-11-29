@@ -1,0 +1,445 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F2D61">
+<title>Inscription par QR code â€” DCIP e-jÃ ng</title>
+<meta name="description" content="Inscrire une salle entiÃ¨re sur e-jÃ ng en un scan, sans adresse Ã©lectronique. Innovation de la Direction des Curricula et des Innovations PÃ©dagogiques.">
+<style>
+/* Charte front-end de la DCIP, socle commun v1.0 (27 octobre 2026).
+   Jetons Ã©chantillonnÃ©s sur le logo de la Direction des Curricula et des Innovations PÃ©dagogiques,
+   alignÃ©s sur le socle des plugins e-jÃ ng et sur les outils locaux de la DCIP.
+   Usage : copier ce fichier, le lier avant toute feuille propre au projet, composer avec les classes ci-dessous.
+   Sans dÃ©pendance, sans police externe, lisible hors connexion. */
+
+/* ------------------------------------------------------------------ 1. Jetons */
+:root {
+  --dcip-bleu: #164F9E;
+  --dcip-bleu-fonce: #0F3F82;
+  --dcip-marine: #123674;
+  --dcip-nuit: #0F2D61;
+  --dcip-or: #E4BB38;
+  --dcip-or-clair: #FFD966;
+  --dcip-or-sombre: #6B4C00;
+  --dcip-brume: #D5DEDE;
+
+  --dcip-fond: #FFFFFF;
+  --dcip-fond-page: #F4F6FA;
+  --dcip-fond-doux: #EFF3F8;
+  --dcip-bleu-voile: #DCE5F0;
+  --dcip-or-voile: #FFF7E0;
+  --dcip-vert-voile: #E4F4E8;
+  --dcip-rouge-voile: #FBE9E5;
+  --dcip-orange-voile: #FFF1DD;
+
+  --dcip-texte: #1B2733;
+  --dcip-doux: #64748B;
+  --dcip-bord: #E2E8F0;
+  --dcip-bord-doux: #CBD5E1;
+
+  --dcip-vert: #157A4D;
+  --dcip-rouge: #A3341F;
+  --dcip-orange: #B45309;
+  --dcip-sur-accent: #FFFFFF;
+
+  --dcip-rayon: 14px;
+  --dcip-rayon-petit: 10px;
+  --dcip-rayon-pastille: 999px;
+  --dcip-filet: 3px;
+  --dcip-ombre: 0 1px 2px rgba(18, 54, 116, .06), 0 2px 8px rgba(18, 54, 116, .08);
+  --dcip-ombre-haute: 0 10px 30px rgba(15, 45, 97, .25);
+
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 20px; --e-6: 24px; --e-7: 32px; --e-8: 48px;
+
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --police-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --taille-base: 16px;
+  --hauteur-touche: 44px;
+  --largeur-lecture: 72ch;
+  --nav-basse-h: 64px;
+  --transition: 160ms ease;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --dcip-bleu: #7FA8E6; --dcip-bleu-fonce: #9BBCEC; --dcip-marine: #C7D6F0; --dcip-nuit: #0A1A33;
+    --dcip-or: #F0CB5A; --dcip-or-sombre: #F6DD8C;
+    --dcip-fond: #152238; --dcip-fond-page: #0E1726; --dcip-fond-doux: #1B2A44;
+    --dcip-bleu-voile: #1F3458; --dcip-or-voile: #3A2E12; --dcip-vert-voile: #16342A; --dcip-rouge-voile: #3D1F1A; --dcip-orange-voile: #3B2A14;
+    --dcip-texte: #E7ECF4; --dcip-doux: #A3B1C6; --dcip-bord: #2A3B5A; --dcip-bord-doux: #3A4D70;
+    --dcip-vert: #5CCB96; --dcip-rouge: #F09A88; --dcip-orange: #F2B263; --dcip-sur-accent: #0E1726;
+    --dcip-ombre: none; --dcip-ombre-haute: 0 10px 30px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --dcip-bleu: #7FA8E6; --dcip-bleu-fonce: #9BBCEC; --dcip-marine: #C7D6F0; --dcip-nuit: #0A1A33;
+  --dcip-or: #F0CB5A; --dcip-or-sombre: #F6DD8C;
+  --dcip-fond: #152238; --dcip-fond-page: #0E1726; --dcip-fond-doux: #1B2A44;
+  --dcip-bleu-voile: #1F3458; --dcip-or-voile: #3A2E12; --dcip-vert-voile: #16342A; --dcip-rouge-voile: #3D1F1A; --dcip-orange-voile: #3B2A14;
+  --dcip-texte: #E7ECF4; --dcip-doux: #A3B1C6; --dcip-bord: #2A3B5A; --dcip-bord-doux: #3A4D70;
+  --dcip-vert: #5CCB96; --dcip-rouge: #F09A88; --dcip-orange: #F2B263; --dcip-sur-accent: #0E1726;
+  --dcip-ombre: none; --dcip-ombre-haute: 0 10px 30px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+body {
+  margin: 0;
+  background: var(--dcip-fond-page);
+  color: var(--dcip-texte);
+  font: var(--taille-base)/1.55 var(--police);
+  min-height: 100dvh;
+}
+body.avec-nav-basse { padding-bottom: calc(var(--nav-basse-h) + env(safe-area-inset-bottom)); }
+img, svg, video { max-width: 100%; height: auto; }
+a { color: var(--dcip-bleu); text-underline-offset: 2px; }
+a:hover { color: var(--dcip-bleu-fonce); }
+h1, h2, h3, h4 { color: var(--dcip-marine); line-height: 1.25; margin: 0 0 var(--e-2); font-weight: 700; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.45rem, 1.2rem + 1.2vw, 2rem); }
+h2 { font-size: clamp(1.2rem, 1.05rem + .7vw, 1.5rem); }
+h3 { font-size: 1.1rem; }
+h4 { font-size: 1rem; }
+p, ul, ol { margin: 0 0 var(--e-3); }
+p { max-width: var(--largeur-lecture); }
+small, .doux { color: var(--dcip-doux); font-size: .9rem; }
+code, kbd { font-family: var(--police-mono); font-size: .92em; background: var(--dcip-fond-doux); padding: 0 .3em; border-radius: 4px; }
+hr { border: 0; border-top: 1px solid var(--dcip-bord); margin: var(--e-6) 0; }
+:focus-visible { outline: 3px solid var(--dcip-or); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--dcip-or-clair); color: #1B2733; }
+.surtitre { display: block; color: var(--dcip-or-sombre); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--e-1); }
+.entete-marine .surtitre, .carte-marine .surtitre, .banniere .surtitre { color: var(--dcip-or); }
+.visuellement-cache { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lien-evitement { position: absolute; left: var(--e-4); top: -48px; background: var(--dcip-marine); color: #fff; padding: var(--e-2) var(--e-4); border-radius: var(--dcip-rayon-petit); z-index: 100; }
+.lien-evitement:focus { top: var(--e-2); }
+
+/* ------------------------------------------------------------------ 3. Mise en page */
+.conteneur { width: min(100% - 2 * var(--e-4), 1200px); margin-inline: auto; }
+.conteneur.etroit { max-width: 760px; }
+main { display: block; padding: var(--e-4) 0 var(--e-8); outline: none; }
+.grille { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.grille.serree { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.pile { display: flex; flex-direction: column; gap: var(--e-3); }
+.rangee { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
+.rangee .espace { flex: 1; }
+.droite { text-align: right; } .centre { text-align: center; }
+
+/* ------------------------------------------------------------------ 4. En-tÃªte, banniÃ¨re, navigation */
+.entete {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-4);
+  padding: calc(var(--e-3) + env(safe-area-inset-top)) var(--e-4) var(--e-3);
+  background: var(--dcip-fond); color: var(--dcip-texte);
+  border-bottom: var(--dcip-filet) solid var(--dcip-or);
+  box-shadow: var(--dcip-ombre);
+}
+.entete-marine { background: var(--dcip-nuit); color: #fff; }
+.entete-marine .marque strong, .entete-marine .marque small, .entete-marine a { color: #fff; }
+.marque { display: flex; align-items: center; gap: var(--e-3); text-decoration: none; color: inherit; min-width: 0; }
+.marque img { height: 40px; width: auto; display: block; }
+.marque .sigle { background: var(--dcip-marine); color: #fff; font-weight: 700; padding: .35rem .55rem; border-radius: 8px; letter-spacing: .05em; }
+.marque span { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.marque strong { font-size: 1.05rem; color: var(--dcip-marine); }
+.marque small { font-size: .78rem; color: var(--dcip-doux); }
+.entete nav { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.entete nav a { padding: .45rem .75rem; border-radius: var(--dcip-rayon-petit); text-decoration: none; color: inherit; font-weight: 600; }
+.entete nav a:hover { background: var(--dcip-bleu-voile); }
+.entete nav a[aria-current="page"] { background: var(--dcip-bleu); color: var(--dcip-sur-accent); }
+
+.banniere {
+  background: linear-gradient(135deg, #051F52, #0A3B8C 55%, #2E75D6);
+  color: #fff; border-radius: var(--dcip-rayon); padding: var(--e-6) var(--e-5);
+  margin-bottom: var(--e-5);
+}
+.banniere h1, .banniere h2 { color: #fff; }
+.banniere p { color: rgba(255, 255, 255, .88); }
+
+.nav-basse {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  height: calc(var(--nav-basse-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--dcip-fond); border-top: 1px solid var(--dcip-bord);
+}
+.nav-basse a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--dcip-doux); text-decoration: none; font-size: .72rem; font-weight: 600; min-width: 0; padding: 0 var(--e-1);
+}
+.nav-basse a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-basse svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav-basse a[aria-current="page"] { color: var(--dcip-bleu); }
+.nav-basse a[aria-current="page"] svg { stroke-width: 2.3; }
+@media (min-width: 900px) { .nav-basse { display: none; } body.avec-nav-basse { padding-bottom: 0; } }
+@media (max-width: 899px) { body.avec-nav-basse .entete nav { display: none; } }
+
+/* ------------------------------------------------------------------ 5. Cartes, tuiles, sections */
+.carte {
+  background: var(--dcip-fond); border: 1px solid var(--dcip-bord);
+  border-radius: var(--dcip-rayon); box-shadow: var(--dcip-ombre);
+  padding: var(--e-4); margin-bottom: var(--e-4);
+}
+.carte > :last-child { margin-bottom: 0; }
+.carte-marine { background: var(--dcip-nuit); color: #fff; border: 0; border-bottom: 5px solid var(--dcip-or); }
+.carte-marine h2, .carte-marine h3 { color: #fff; }
+.carte-accent { border-left: 6px solid var(--c, var(--dcip-bleu)); }
+.carte-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-3); margin-bottom: var(--e-3); }
+.carte-entete h2, .carte-entete h3 { margin: 0; }
+
+.tuile {
+  background: var(--dcip-fond); border: 1px solid var(--dcip-bord); border-left: 6px solid var(--c, var(--dcip-bleu));
+  border-radius: var(--dcip-rayon-petit); box-shadow: var(--dcip-ombre); padding: var(--e-4);
+  display: flex; flex-direction: column; gap: var(--e-1); min-width: 0;
+}
+.tuile .chiffre { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 700; color: var(--dcip-marine); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tuile .legende { color: var(--dcip-doux); font-size: .9rem; }
+.tuile .tendance { font-size: .85rem; font-weight: 600; }
+.tuile.ok { --c: var(--dcip-vert); } .tuile.attention { --c: var(--dcip-orange); } .tuile.alerte { --c: var(--dcip-rouge); } .tuile.or { --c: var(--dcip-or); }
+a.tuile { text-decoration: none; color: inherit; transition: transform var(--transition), box-shadow var(--transition); }
+a.tuile:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(18, 54, 116, .14); }
+
+.section-titre { display: flex; align-items: center; gap: var(--e-3); background: var(--dcip-marine); color: #fff; border-radius: var(--dcip-rayon-petit); padding: var(--e-3) var(--e-4); margin: var(--e-6) 0 var(--e-3); }
+.section-titre .badge { background: var(--dcip-or); color: #1B2733; font-weight: 700; border-radius: 8px; padding: .2rem .6rem; min-width: 2.2rem; text-align: center; }
+.section-titre h2 { color: #fff; margin: 0; font-size: 1.1rem; }
+
+/* ------------------------------------------------------------------ 6. Boutons */
+.bouton, button.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-height: var(--hauteur-touche); padding: .55rem 1rem;
+  font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
+  border-radius: var(--dcip-rayon-petit); border: 1.5px solid transparent;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), filter var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+.bouton svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bouton.primaire { background: var(--dcip-bleu); color: var(--dcip-sur-accent); }
+.bouton.primaire:hover { background: var(--dcip-bleu-fonce); }
+.bouton.secondaire { background: var(--dcip-fond); color: var(--dcip-bleu); border-color: var(--dcip-bleu); }
+.bouton.secondaire:hover { background: var(--dcip-bleu-voile); }
+.bouton.discret { background: transparent; color: var(--dcip-texte); border-color: var(--dcip-bord-doux); }
+.bouton.discret:hover { background: var(--dcip-fond-doux); }
+.bouton.danger { background: var(--dcip-fond); color: var(--dcip-rouge); border-color: var(--dcip-rouge); }
+.bouton.danger:hover { background: var(--dcip-rouge-voile); }
+.bouton.or { background: var(--dcip-or); color: #1B2733; }
+.bouton.or:hover { filter: brightness(1.05); }
+.bouton.petit { min-height: 36px; padding: .35rem .7rem; font-size: .9rem; }
+.bouton.large { width: 100%; }
+.bouton:disabled, .bouton[aria-disabled="true"] { opacity: .5; cursor: not-allowed; filter: none; }
+.bouton.en-cours { position: relative; color: transparent !important; pointer-events: none; }
+.bouton.en-cours::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; color: var(--dcip-sur-accent); animation: tourne .8s linear infinite; }
+.bouton.secondaire.en-cours::after, .bouton.discret.en-cours::after { color: var(--dcip-bleu); }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.actions { display: flex; flex-wrap: wrap; gap: var(--e-2); justify-content: flex-end; }
+.actions.gauche { justify-content: flex-start; }
+
+/* ------------------------------------------------------------------ 7. Pastilles, encadrÃ©s, messages */
+.pastille { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: var(--dcip-rayon-pastille); font-size: .8rem; font-weight: 600; background: var(--dcip-fond-doux); color: var(--dcip-texte); white-space: nowrap; }
+.pastille::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dcip-doux); }
+.pastille.info { background: var(--dcip-bleu-voile); color: var(--dcip-marine); } .pastille.info::before { background: var(--dcip-bleu); }
+.pastille.ok { background: var(--dcip-vert-voile); color: var(--dcip-vert); } .pastille.ok::before { background: var(--dcip-vert); }
+.pastille.attention { background: var(--dcip-orange-voile); color: var(--dcip-orange); } .pastille.attention::before { background: var(--dcip-orange); }
+.pastille.alerte { background: var(--dcip-rouge-voile); color: var(--dcip-rouge); } .pastille.alerte::before { background: var(--dcip-rouge); }
+.pastille.or { background: var(--dcip-or-voile); color: var(--dcip-or-sombre); } .pastille.or::before { background: var(--dcip-or); }
+.pastille.vide { background: transparent; border: 1px dashed var(--dcip-bord-doux); color: var(--dcip-doux); } .pastille.vide::before { display: none; }
+
+.encadre { border-left: 5px solid var(--dcip-bleu); background: var(--dcip-bleu-voile); color: var(--dcip-texte); padding: var(--e-3) var(--e-4); border-radius: 6px; margin: var(--e-3) 0; }
+.encadre > :last-child { margin-bottom: 0; }
+.encadre.attention { border-left-color: var(--dcip-or); background: var(--dcip-or-voile); }
+.encadre.alerte { border-left-color: var(--dcip-rouge); background: var(--dcip-rouge-voile); }
+.encadre.succes { border-left-color: var(--dcip-vert); background: var(--dcip-vert-voile); }
+.encadre.retenir { border: 2px solid var(--dcip-bleu); border-radius: var(--dcip-rayon-petit); background: var(--dcip-fond); }
+
+.message { position: fixed; left: 50%; bottom: calc(var(--e-4) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; max-width: min(92vw, 520px); background: var(--dcip-texte); color: var(--dcip-fond); padding: var(--e-3) var(--e-4); border-radius: var(--dcip-rayon-petit); box-shadow: var(--dcip-ombre-haute); font-weight: 500; }
+body.avec-nav-basse .message { bottom: calc(var(--nav-basse-h) + var(--e-3) + env(safe-area-inset-bottom)); }
+.message.succes { background: var(--dcip-vert); color: #fff; } .message.erreur { background: var(--dcip-rouge); color: #fff; }
+
+/* ------------------------------------------------------------------ 8. Tableaux */
+.tableau-defilant { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--dcip-bord); border-radius: var(--dcip-rayon-petit); background: var(--dcip-fond); }
+.tableau { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tableau th, .tableau td { padding: .55rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--dcip-bord); }
+.tableau th { background: var(--dcip-marine); color: #fff; font-weight: 600; position: sticky; top: 0; white-space: nowrap; }
+.tableau tbody tr:hover td { background: var(--dcip-fond-doux); }
+.tableau td.nombre, .tableau th.nombre { text-align: right; }
+.tableau tr:last-child td { border-bottom: 0; }
+.tableau.compact th, .tableau.compact td { padding: .3rem .5rem; font-size: .9rem; }
+@media (max-width: 640px) {
+  .tableau.empilable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tableau.empilable tr { display: block; padding: var(--e-2) 0; border-bottom: 1px solid var(--dcip-bord); }
+  .tableau.empilable td { display: flex; justify-content: space-between; gap: var(--e-3); border: 0; padding: .3rem .8rem; text-align: right; }
+  .tableau.empilable td::before { content: attr(data-label); color: var(--dcip-doux); font-weight: 600; text-align: left; }
+  .tableau.empilable tr:last-child { border-bottom: 0; }
+}
+
+/* ------------------------------------------------------------------ 9. Formulaires */
+.formulaire { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.formulaire .large, .formulaire .actions { grid-column: 1 / -1; }
+.champ { display: flex; flex-direction: column; gap: var(--e-1); min-width: 0; }
+.champ label, .champ legend { font-weight: 600; font-size: .95rem; color: var(--dcip-texte); }
+.champ .requis { color: var(--dcip-rouge); margin-left: .2em; }
+.champ .aide { color: var(--dcip-doux); font-size: .85rem; }
+.champ .erreur { color: var(--dcip-rouge); font-size: .88rem; font-weight: 600; }
+.champ input, .champ select, .champ textarea {
+  font: inherit; color: var(--dcip-texte); background: var(--dcip-fond);
+  border: 1.5px solid var(--dcip-bord-doux); border-radius: var(--dcip-rayon-petit);
+  padding: .6rem .75rem; min-height: var(--hauteur-touche); width: 100%;
+}
+.champ textarea { min-height: 120px; resize: vertical; }
+.champ input:focus, .champ select:focus, .champ textarea:focus { outline: 3px solid var(--dcip-or); outline-offset: 1px; border-color: var(--dcip-bleu); }
+.champ.invalide input, .champ.invalide select, .champ.invalide textarea { border-color: var(--dcip-rouge); }
+.champ input[type="checkbox"], .champ input[type="radio"] { width: 22px; height: 22px; min-height: 0; accent-color: var(--dcip-bleu); }
+.choix { display: flex; align-items: center; gap: var(--e-2); font-weight: 500; min-height: var(--hauteur-touche); }
+fieldset { border: 1px solid var(--dcip-bord); border-radius: var(--dcip-rayon-petit); padding: var(--e-3) var(--e-4); margin: 0; }
+
+/* ------------------------------------------------------------------ 10. Segments, modale, Ã©tats */
+.segments { display: inline-flex; background: var(--dcip-fond-doux); border-radius: var(--dcip-rayon-pastille); padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
+.segments button { font: inherit; font-weight: 600; font-size: .9rem; border: 0; background: transparent; color: var(--dcip-doux); padding: .45rem .9rem; border-radius: var(--dcip-rayon-pastille); cursor: pointer; min-height: 38px; white-space: nowrap; }
+.segments button[aria-selected="true"], .segments button.actif { background: var(--dcip-fond); color: var(--dcip-marine); box-shadow: var(--dcip-ombre); }
+
+.voile { position: fixed; inset: 0; z-index: 50; background: rgba(15, 45, 97, .45); display: flex; align-items: flex-start; justify-content: center; padding: 4vh var(--e-4); overflow: auto; }
+.boite { background: var(--dcip-fond); color: var(--dcip-texte); border-radius: var(--dcip-rayon); width: min(720px, 100%); box-shadow: var(--dcip-ombre-haute); }
+.boite-entete { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--dcip-bord); }
+.boite-entete h2, .boite-entete h3 { margin: 0; font-size: 1.1rem; }
+.boite-corps { padding: var(--e-4); max-height: 70vh; overflow: auto; }
+.boite-pied { padding: var(--e-3) var(--e-4); border-top: 1px solid var(--dcip-bord); }
+@media (max-width: 640px) { .voile { padding: 0; align-items: flex-end; } .boite { border-radius: var(--dcip-rayon) var(--dcip-rayon) 0 0; width: 100%; } .boite-corps { max-height: 75dvh; } }
+
+.etat-vide { text-align: center; color: var(--dcip-doux); padding: var(--e-8) var(--e-4); border: 1px dashed var(--dcip-bord-doux); border-radius: var(--dcip-rayon); }
+.etat-vide strong { display: block; color: var(--dcip-texte); font-size: 1.05rem; margin-bottom: var(--e-2); }
+.squelette { background: linear-gradient(90deg, var(--dcip-fond-doux) 25%, var(--dcip-bleu-voile) 50%, var(--dcip-fond-doux) 75%); background-size: 200% 100%; animation: brille 1.4s infinite; border-radius: 6px; color: transparent; min-height: 1em; }
+@keyframes brille { to { background-position: -200% 0; } }
+.progression { height: 8px; background: var(--dcip-fond-doux); border-radius: 999px; overflow: hidden; }
+.progression > span { display: block; height: 100%; background: var(--dcip-bleu); border-radius: 999px; transition: width 300ms ease; }
+
+/* ------------------------------------------------------------------ 11. Pied de page, impression */
+.pied { color: var(--dcip-doux); font-size: .85rem; padding: var(--e-6) 0; border-top: 1px solid var(--dcip-bord); margin-top: var(--e-8); }
+@media print {
+  .entete, .nav-basse, .actions, .message, .bouton { display: none !important; }
+  body { background: #fff; color: #000; }
+  .carte, .tuile, .tableau-defilant { box-shadow: none; border-color: #999; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+
+</style>
+<style>
+  .heros{background:linear-gradient(135deg,var(--dcip-nuit),var(--dcip-bleu));color:#fff;border-radius:18px;padding:clamp(24px,5vw,44px);}
+  .heros .surtitre{color:var(--dcip-or);}
+  .heros h1{color:#fff;margin:.2em 0;}
+  .heros p{color:#eaf0fb;max-width:52ch;}
+  .demo{display:grid;grid-template-columns:1fr;gap:var(--e-5);align-items:center;}
+  @media(min-width:780px){.demo{grid-template-columns:1.1fr .9fr;}}
+  .tel{max-width:320px;margin:0 auto;border:10px solid var(--dcip-marine);border-radius:34px;padding:16px;background:var(--dcip-fond-doux);box-shadow:var(--dcip-ombre,0 10px 30px rgba(15,45,97,.18));}
+  .tel .ecran{background:#fff;border:1px solid var(--dcip-bord);border-radius:18px;padding:14px;}
+  .tel .bandeau{background:linear-gradient(135deg,var(--dcip-marine),var(--dcip-bleu));color:#fff;border-radius:12px;padding:12px;}
+  .tel .bandeau b{display:block;font-size:1.05rem;}
+  .mdp{background:var(--dcip-or-voile);border:2px dashed var(--dcip-or);border-radius:12px;padding:12px;text-align:center;margin:12px 0;}
+  .mdp .cle{font-family:ui-monospace,Consolas,monospace;font-size:1.5rem;font-weight:800;color:var(--dcip-marine);letter-spacing:1px;}
+  .mdp small{color:var(--dcip-doux);}
+  .faux-champ{border:1px solid var(--dcip-bord);border-radius:10px;padding:9px 11px;margin:8px 0;color:var(--dcip-doux);font-size:.95rem;}
+  .faux-champ.plein{color:var(--dcip-texte);}
+  .faux-bouton{background:var(--dcip-bleu);color:#fff;text-align:center;border-radius:10px;padding:12px;font-weight:700;margin-top:10px;}
+  .qr{width:132px;height:132px;display:block;}
+  .etapes{counter-reset:pas;}
+  .etapes .carte{position:relative;}
+  .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--dcip-marine);color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px;}
+  .selfie{width:64px;height:64px;border-radius:14px;border:2px solid var(--dcip-bord);background:
+    radial-gradient(circle at 50% 38%,var(--dcip-or) 0 16px,transparent 17px),
+    radial-gradient(circle at 50% 96%,var(--dcip-bleu) 0 30px,transparent 31px),var(--dcip-fond-doux);
+    margin:0 auto 6px;}
+</style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a class="marque" href="#">
+    <span class="sigle">DCIP</span>
+    <span><strong>e-jÃ ng</strong><small>Direction des Curricula et des Innovations PÃ©dagogiques</small></span>
+  </a>
+</header>
+
+<main id="contenu" class="conteneur" tabindex="-1">
+
+  <section class="heros">
+    <span class="surtitre">Innovation pÃ©dagogique numÃ©rique</span>
+    <h1>Inscription par QR code</h1>
+    <p>Inscrire une salle entiÃ¨re sur la plateforme nationale de formation en un seul scan, sans adresse Ã©lectronique et sans saisie manuelle. Chaque participant repart avec son compte et ses cours ouverts.</p>
+  </section>
+
+  <div class="section-titre"><span class="badge">1</span><h2>Le besoin</h2></div>
+  <div class="carte">
+    <p>Le principal frein Ã  l'usage d'une plateforme de formation n'est pas la compÃ©tence&nbsp;: c'est l'inscription. Beaucoup d'acteurs n'ont pas encore de compte, et les parcours d'inscription classiques supposent une messagerie Ã©lectronique qui n'est pas toujours disponible. En atelier, le temps passÃ© Ã  crÃ©er les comptes et Ã  inscrire chacun aux bons cours grignote la formation elle-mÃªme.</p>
+  </div>
+
+  <div class="section-titre"><span class="badge">2</span><h2>La rÃ©ponse, en trois gestes</h2></div>
+  <div class="grille etapes" aria-label="DÃ©roulÃ©">
+    <div class="carte"><span class="num">1</span><h3>Projeter</h3><p>Le facilitateur affiche Ã  l'Ã©cran le QR code de la session. Rien Ã  distribuer.</p></div>
+    <div class="carte"><span class="num">2</span><h3>Scanner et renseigner</h3><p>Chacun scanne avec son tÃ©lÃ©phone, remplit un court formulaire et note son mot de passe provisoire affichÃ©.</p></div>
+    <div class="carte"><span class="num">3</span><h3>Entrer dans ses cours</h3><p>Le compte est crÃ©Ã© et inscrit aussitÃ´t aux cours de la session. La formation peut commencer.</p></div>
+  </div>
+
+  <div class="section-titre"><span class="badge">3</span><h2>Ce que voit le participant</h2></div>
+  <div class="carte">
+    <div class="demo">
+      <div class="tel" aria-hidden="true">
+        <div class="ecran">
+          <div class="bandeau"><b>Inscription Ã  l'atelier</b><span>Votre compte sera crÃ©Ã© immÃ©diatement.</span></div>
+          <div class="mdp"><small>Votre mot de passe provisoire</small><div class="cle">Xk7#md2p</div><small>Ã€ noter&nbsp;: il vous connectera.</small></div>
+          <div class="selfie" title="Photo"></div>
+          <p style="text-align:center;color:var(--dcip-doux);font-size:.85rem;margin:.2em 0 .6em">Photo en selfie ou fichier</p>
+          <div class="faux-champ plein">PrÃ©nom et nom</div>
+          <div class="faux-champ plein">CFP des Baobabs</div>
+          <div class="faux-champ">TÃ©lÃ©phone</div>
+          <div class="faux-bouton">Je m'inscris</div>
+        </div>
+      </div>
+      <div>
+        <h3>Un formulaire sobre, pensÃ© pour le tÃ©lÃ©phone</h3>
+        <p>Pas de mot de passe Ã  inventer ni d'adresse Ã  fournir : le mot de passe provisoire est gÃ©nÃ©rÃ© et affichÃ©, le participant le note, et il le changera Ã  sa premiÃ¨re connexion. Une photo, prise en selfie ou choisie, devient son avatar.</p>
+        <svg class="qr" viewBox="0 0 29 29" role="img" aria-label="Illustration de QR code">
+          <rect width="29" height="29" fill="#fff"/>
+          <g fill="#123674">
+            <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z"/>
+            <path d="M22 0h7v7h-7zM23 1v5h5V1zM24 2h3v3h-3z"/>
+            <path d="M0 22h7v7H0zM1 23v5h5v-5zM2 24h3v3H2z"/>
+            <path d="M9 0h2v2H9zM13 0h2v4h-2zM17 1h2v2h-2zM9 4h4v2H9zM15 5h3v2h-3zM10 8h2v3h-2zM14 8h2v2h-2zM18 8h3v2h-3zM0 9h2v2H0zM4 9h3v2H4zM22 9h2v2h-2zM26 9h3v2h-3zM8 12h3v2H8zM13 12h3v3h-3zM18 13h2v2h-2zM23 12h3v2h-3zM0 14h4v2H0zM6 16h3v2H6zM11 17h2v2h-2zM15 16h3v3h-3zM20 16h2v2h-2zM24 16h3v2h-3zM9 20h3v2H9zM13 21h2v2h-2zM17 20h2v3h-2zM21 21h3v2h-3zM25 21h3v2h-3zM10 24h3v2h-3zM15 24h2v4h-2zM19 24h3v2h-3zM23 25h4v2h-4zM11 27h3v2h-3zM25 27h2v2h-2z"/>
+          </g>
+        </svg>
+        <p style="color:var(--dcip-doux);font-size:.85rem">Illustration. Chaque session a son propre code.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-titre"><span class="badge">4</span><h2>Ce que l'outil fait tout seul</h2></div>
+  <div class="grille serree">
+    <div class="carte"><h3>Mot de passe provisoire</h3><p>GÃ©nÃ©rÃ© et affichÃ© au participant, changÃ© Ã  la premiÃ¨re connexion.</p></div>
+    <div class="carte"><h3>Sans adresse Ã©lectronique</h3><p>Aucun courriel requis, aucun envoi attendu pour ouvrir le compte.</p></div>
+    <div class="carte"><h3>Inscription aux cours</h3><p>Le compte entre directement dans les cours de la session.</p></div>
+    <div class="carte"><h3>Rattachement aux groupes</h3><p>Le participant rejoint le groupe de sa structure, crÃ©Ã© au besoin.</p></div>
+    <div class="carte"><h3>Photo d'avatar</h3><p>Un selfie ou un fichier, pour reconnaÃ®tre chacun en salle.</p></div>
+    <div class="carte"><h3>Liste de connexion</h3><p>Le facilitateur dispose d'une liste prÃªte Ã  imprimer et Ã  exporter.</p></div>
+  </div>
+
+  <div class="section-titre"><span class="badge">5</span><h2>SÃ©curitÃ© et confidentialitÃ©</h2></div>
+  <div class="carte">
+    <div class="encadre"><strong>AccÃ¨s contrÃ´lÃ©.</strong> Le formulaire n'est ouvert que par le code de la session, pendant une fenÃªtre horaire choisie, avec un code de salle et une protection contre les inscriptions automatiques.</div>
+    <div class="encadre attention"><strong>DonnÃ©es protÃ©gÃ©es.</strong> La liste des mots de passe provisoires reste rÃ©servÃ©e au facilitateur et s'efface aprÃ¨s l'atelier. Les photos envoyÃ©es sont rÃ©-encodÃ©es avant d'Ãªtre conservÃ©es.</div>
+    <div class="encadre retenir"><strong>Ã€ retenir.</strong> Un geste pour le participant, zÃ©ro saisie pour l'organisateur, et des garde-fous Ã  chaque Ã©tape.</div>
+  </div>
+
+  <footer class="pied">
+    Direction des Curricula et des Innovations PÃ©dagogiques. Outil interne de la plateforme e-jÃ ng.
+    Le code source n'est pas publiÃ©. Illustrations et Ã©tablissements de dÃ©monstration, fictifs.
+  </footer>
+</main>
+</body>
+</html>
+
